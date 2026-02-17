@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>🐎 马年诗词雅韵 · 永恒祝福</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(145deg, #8b2c0d 0%, #b45f2e 100%);
+            font-family: '华文楷体', 'KaiTi', 'Microsoft YaHei', '宋体', serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 背景飘落的金箔效果 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="20" cy="20" r="3" fill="%23ffd966" opacity="0.3"/><circle cx="80" cy="60" r="4" fill="%23ffb347" opacity="0.3"/><circle cx="40" cy="80" r="2" fill="%23ffa07a" opacity="0.3"/><circle cx="70" cy="30" r="3" fill="%23ffd700" opacity="0.3"/></svg>');
+            animation: fall 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        @keyframes fall {
+            from { transform: rotate(0deg) translateY(0); }
+            to { transform: rotate(360deg) translateY(50%); }
+        }
+        
+        .card {
+            max-width: 380px;
+            width: 100%;
+            height: 98dvh;
+            background: rgba(254, 245, 225, 0.95);
+            backdrop-filter: blur(5px);
+            border-radius: 48px 16px 48px 16px;
+            padding: 16px 16px 20px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.4), 0 0 0 6px #e6c9a8 inset, 0 0 0 10px #b77e4a inset;
+            border: 2px solid #f5d742;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: float 6s ease-in-out infinite;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .card::-webkit-scrollbar {
+            width: 0;
+            background: transparent;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .seal {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            border: 2px double #c9372e;
+            border-radius: 50%;
+            color: #c9372e;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(10deg);
+            opacity: 0.8;
+            animation: sealRotate 8s linear infinite;
+            background: rgba(255,255,240,0.6);
+            font-family: '华文楷体', serif;
+            z-index: 20;
+        }
+        
+        @keyframes sealRotate {
+            from { transform: rotate(10deg); }
+            to { transform: rotate(370deg); }
+        }
+        
+        .year-badge {
+            background: #b4532d;
+            color: #fbe9d2;
+            font-size: 20px;
+            padding: 6px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+            border: 2px solid #ffd966;
+            box-shadow: 0 4px 0 #6b2e1a;
+            font-weight: bold;
+            align-self: center;
+        }
+        
+        .horse-icon {
+            font-size: 60px;
+            line-height: 1;
+            margin: 2px 0;
+            animation: horsePulse 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 5px 5px #ad6b3b);
+        }
+        
+        @keyframes horsePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08) rotate(1deg); }
+            100% { transform: scale(1); }
+        }
+        
+        .greeting {
+            font-size: 36px;
+            font-weight: bold;
+            color: #7b3f1a;
+            text-shadow: 2px 2px 0 #e6b422;
+            margin: 2px 0 5px;
+            letter-spacing: 3px;
+            line-height: 1.1;
+        }
+        
+        .greeting small {
+            font-size: 18px;
+            display: block;
+            color: #a85e2c;
+            text-shadow: none;
+            margin-top: 2px;
+        }
+        
+        .separator {
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #b8860b, #e3b185, #b8860b, transparent);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        /* 诗词卡片 - 主要古诗词区域 */
+        .poem-card {
+            background: #faead3;
+            border-radius: 30px 12px 30px 12px;
+            padding: 14px 12px;
+            margin: 8px 0 10px;
+            border: 3px solid #e5b887;
+            box-shadow: 0 5px 0 #b77e4a, inset 0 -2px 0 #f5e2c1;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .poem-card::before {
+            content: '❝';
+            position: absolute;
+            top: -15px;
+            left: 5px;
+            font-size: 50px;
+            color: #d4a373;
+            opacity: 0.2;
+            font-family: serif;
+        }
+        
+        .poem-card::after {
+            content: '❞';
+            position: absolute;
+            bottom: -25px;
+            right: 5px;
+            font-size: 50px;
+            color: #d4a373;
+            opacity: 0.2;
+            font-family: serif;
+        }
+        
+        .poem-title {
+            font-size: 18px;
+            color: #8b5a2b;
+            margin-bottom: 8px;
+            font-style: italic;
+            border-bottom: 1px dashed #d4a373;
+            padding-bottom: 4px;
+        }
+        
+        .poem-line {
+            font-size: 24px;
+            font-weight: bold;
+            color: #5e2e1a;
+            line-height: 1.3;
+            margin: 5px 0;
+            text-shadow: 1px 1px 0 #f9d99e;
+            animation: fadeInOut 8s infinite;
+        }
+        
+        .poem-author {
+            font-size: 15px;
+            color: #a17448;
+            margin-top: 5px;
+        }
+        
+        @keyframes fadeInOut {
+            0% { opacity: 0.8; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-2px); text-shadow: 2px 2px 0 #ffd966; }
+            100% { opacity: 0.8; transform: translateY(0); }
+        }
+        
+        /* 祥瑞诗词网格 */
+        .auspicious-grid {
+            background: linear-gradient(145deg, #faead3, #f5e1c1);
+            border-radius: 30px 12px 30px 12px;
+            padding: 14px 12px;
+            margin: 8px 0;
+            border: 2px solid #d4a373;
+            box-shadow: 0 4px 0 #a75d31, inset 0 2px 8px #ffefd5;
+            flex-shrink: 0;
+        }
+        
+        .grid-title {
+            font-size: 20px;
+            color: #7b3f1a;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: bold;
+            text-shadow: 1px 1px 0 #ffd966;
+        }
+        
+        .grid-title span:first-child {
+            background: #b4532d;
+            color: #fbe9d2;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 18px;
+            text-shadow: none;
+        }
+        
+        .poem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        
+        .grid-item {
+            background: white;
+            padding: 10px 4px;
+            border-radius: 20px 6px 20px 6px;
+            border: 2px solid #b8865b;
+            font-size: 18px;
+            color: #5e2e1a;
+            box-shadow: 0 3px 0 #8b5a2b;
+            transition: 0.2s;
+            text-align: center;
+            line-height: 1.3;
+            font-weight: 600;
+        }
+        
+        .grid-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #8b5a2b;
+            background: #fff2e0;
+        }
+        
+        /* 诗词精选 - 单首显示 */
+        .featured-poem {
+            background: #f2e2cc;
+            border-radius: 24px 12px 24px 12px;
+            padding: 16px;
+            margin: 8px 0;
+            border: 2px solid #d4a373;
+            box-shadow: 0 4px 0 #a75d31;
+            flex-shrink: 0;
+            position: relative;
+        }
+        
+        .featured-title {
+            font-size: 18px;
+            color: #6b4226;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .featured-title span {
+            background: #b8865b;
+            color: #fff5e6;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 16px;
+        }
+        
+        .refresh-icon-small {
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            background: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 0 #b8865b;
+            margin-left: 5px;
+        }
+        
+        .refresh-icon-small:active {
+            transform: rotate(180deg);
+        }
+        
+        .single-poem-card {
+            background: #fff9ed;
+            border-radius: 20px 8px 20px 8px;
+            padding: 15px;
+            border-left: 6px solid #b4532d;
+            animation: poemAppear 0.4s ease-out;
+            transition: all 0.3s;
+        }
+        
+        .single-poem-card:hover {
+            transform: translateX(3px);
+            border-left-width: 8px;
+        }
+        
+        @keyframes poemAppear {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .single-poem-text {
+            font-size: 22px;
+            font-weight: 600;
+            color: #4e2f1a;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        .single-poem-source {
+            font-size: 16px;
+            color: #8b6b4f;
+            text-align: right;
+            font-style: italic;
+        }
+        
+        /* 永恒的祝福区域 */
+        .eternal-blessing {
+            background: linear-gradient(145deg, #fceae3, #fadbc5);
+            border-radius: 30px 10px 30px 10px;
+            padding: 16px;
+            margin: 8px 0;
+            border: 3px solid #e6b422;
+            box-shadow: 0 4px 0 #b77e4a, inset 0 0 20px #ffebc0;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+        
+        .eternal-title {
+            font-size: 18px;
+            color: #a52a2a;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .eternal-title span {
+            background: #b4532d;
+            color: #fbe9d2;
+            padding: 3px 15px;
+            border-radius: 30px;
+            font-size: 16px;
+        }
+        
+        #eternalBlessText {
+            font-size: 26px;
+            font-weight: bold;
+            color: #7b3f1a;
+            line-height: 1.4;
+            margin: 8px 0;
+            text-shadow: 2px 2px 0 #ffd966;
+            word-break: break-word;
+        }
+        
+        .eternal-sub {
+            font-size: 18px;
+            color: #b07d5e;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        
+        /* 永恒的祝福按钮 */
+        .eternal-btn {
+            background: linear-gradient(145deg, #c94f2b, #a53f1f);
+            border: none;
+            font-size: 24px;
+            padding: 14px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: #fff9e6;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #6b2e1a, 0 8px 20px #d49b6a;
+            transition: 0.1s;
+            border: 2px solid #ffd966;
+            margin: 12px 0 8px;
+            width: 100%;
+            font-family: '华文楷体', serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 0 #8b4513;
+            flex-shrink: 0;
+        }
+        
+        .eternal-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #6b2e1a, 0 5px 15px #d49b6a;
+        }
+        
+        .footer {
+            margin-top: 8px;
+            font-size: 18px;
+            color: #b07d5e;
+            border-top: 1px solid #e5b887;
+            padding-top: 10px;
+            font-style: italic;
+            flex-shrink: 0;
+        }
+        
+        .footer-signature {
+            font-size: 22px;
+            color: #a52a2a;
+            margin-top: 4px;
+            font-weight: bold;
+        }
+        
+        .ribbon {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #e63946 0%, #c92a2a 100%);
+            opacity: 0.1;
+            border-radius: 50%;
+            z-index: 0;
+            animation: ribbonWave 8s ease-in-out infinite;
+        }
+        
+        @keyframes ribbonWave {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(8deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        
+        .ribbon2 {
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(225deg, #ffb347 0%, #ff8c42 100%);
+            opacity: 0.1;
+            border-radius: 50%;
+            z-index: 0;
+            animation: ribbonWave2 10s ease-in-out infinite;
+        }
+        
+        @keyframes ribbonWave2 {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.15) rotate(-10deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        @media (max-height: 700px) {
+            .horse-icon { font-size: 50px; }
+            .greeting { font-size: 32px; }
+            .poem-line { font-size: 22px; }
+            .grid-item { font-size: 16px; padding: 8px 2px; }
+            .single-poem-text { font-size: 20px; }
+            #eternalBlessText { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="ribbon"></div>
+    <div class="ribbon2"></div>
+    
+    <div class="card">
+        <div class="seal">丙午</div>
+        
+        <div class="year-badge">丙午 · 马年</div>
+        
+        <div class="horse-icon">🐎✨</div>
+        
+        <div class="greeting">
+            马年大吉
+            <small>Year of the Horse</small>
+        </div>
+        
+        <div class="separator"></div>
+        
+        <!-- 马年祥瑞诗词 -->
+        <div class="auspicious-grid" id="auspiciousGrid">
+            <div class="grid-title">
+                <span>🌟 马年祥瑞诗词</span>
+            </div>
+            <div class="poem-grid" id="poemGrid">
+                <!-- 动态生成 -->
+            </div>
+        </div>
+        
+        <!-- 永恒的祝福区域 -->
+        <div class="eternal-blessing">
+            <div class="eternal-title">
+                <span>✨ 永恒的祝福 ✨</span>
+            </div>
+            <div id="eternalBlessText">点击下方按钮接收永恒祝福</div>
+            <div class="eternal-sub" id="eternalSub"></div>
+        </div>
+        
+        <!-- 永恒的祝福按钮 -->
+        <button class="eternal-btn" onclick="showEternalBlessing()">
+            <span>∞</span> 永恒的祝福 <span>∞</span>
+        </button>
+        
+        <!-- 主要诗词展示 -->
+        <div class="poem-card">
+            <div class="poem-title">🏇 千古名句咏马</div>
+            <div class="poem-line" id="mainPoemLine">春风得意马蹄疾</div>
+            <div class="poem-author" id="poemAuthor">—— 孟郊《登科后》</div>
+        </div>
+        
+        <!-- 诗词精选 - 单首显示 -->
+        <div class="featured-poem">
+            <div class="featured-title">
+                <span>📜 马年诗词精选</span>
+                <span class="refresh-icon-small" onclick="refreshSinglePoem()" title="随机换一首">🔄</span>
+            </div>
+            <div class="single-poem-card" id="singlePoemCard">
+                <div class="single-poem-text" id="singlePoemText">何当金络脑，快走踏清秋</div>
+                <div class="single-poem-source" id="singlePoemSource">—— 李贺《马诗》</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div>愿君如骏马 · 驰骋天地间</div>
+            <div class="footer-signature">丙午年 · 万事胜意</div>
+        </div>
+    </div>
+
+    <script>
+        // 诗词数据库
+        const poemLibrary = [
+            {
+                line: "春风得意马蹄疾，一日看尽长安花",
+                author: "孟郊《登科后》",
+                short: "春风得意马蹄疾"
+            },
+            {
+                line: "何当金络脑，快走踏清秋",
+                author: "李贺《马诗》",
+                short: "何当金络脑"
+            },
+            {
+                line: "所向无空阔，真堪托死生",
+                author: "杜甫《房兵曹胡马》",
+                short: "所向无空阔"
+            },
+            {
+                line: "夜阑卧听风吹雨，铁马冰河入梦来",
+                author: "陆游《十一月四日风雨大作》",
+                short: "铁马冰河入梦来"
+            },
+            {
+                line: "骁腾有如此，万里可横行",
+                author: "杜甫《房兵曹胡马》",
+                short: "万里可横行"
+            },
+            {
+                line: "竹批双耳峻，风入四蹄轻",
+                author: "杜甫《房兵曹胡马》",
+                short: "风入四蹄轻"
+            },
+            {
+                line: "射人先射马，擒贼先擒王",
+                author: "杜甫《前出塞》",
+                short: "射人先射马"
+            },
+            {
+                line: "山从人面起，云傍马头生",
+                author: "李白《送友人入蜀》",
+                short: "云傍马头生"
+            },
+            {
+                line: "金鞍玉勒锦缠头，银鞍照白马",
+                author: "李白《白马篇》",
+                short: "银鞍照白马"
+            },
+            {
+                line: "乱花渐欲迷人眼，浅草才能没马蹄",
+                author: "白居易《钱塘湖春行》",
+                short: "浅草没马蹄"
+            },
+            {
+                line: "马作的卢飞快，弓如霹雳弦惊",
+                author: "辛弃疾《破阵子》",
+                short: "马作的卢飞快"
+            },
+            {
+                line: "此马非凡马，房星本是星",
+                author: "李贺《马诗》",
+                short: "此马非凡马"
+            }
+        ];
+
+        // 永恒的祝福语库
+        const eternalBlessings = [
+            { main: "马到成功 · 万事如意", sub: "愿您这一年，所有愿望都实现" },
+            { main: "龙马精神 · 福寿安康", sub: "愿您身体健康，精神抖擞" },
+            { main: "一马当先 · 前程似锦", sub: "愿您事业领先，前途光明" },
+            { main: "万马奔腾 · 财源广进", sub: "愿您财运亨通，富贵吉祥" },
+            { main: "天马行空 · 自由自在", sub: "愿您生活如意，无拘无束" },
+            { main: "青梅竹马 · 幸福美满", sub: "愿您爱情甜蜜，家庭和睦" },
+            { main: "金马纳福 · 瑞气盈门", sub: "愿您福气满满，好运连连" },
+            { main: "策马扬鞭 · 再创辉煌", sub: "愿您事业有成，更上层楼" }
+        ];
+
+        // 获取随机短句
+        function getRandomShortLines(count = 4) {
+            const shortLines = poemLibrary.map(p => p.short);
+            const shuffled = [...shortLines].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        // 获取随机一首诗
+        function getRandomPoem() {
+            const randomIndex = Math.floor(Math.random() * poemLibrary.length);
+            return poemLibrary[randomIndex];
+        }
+
+        // 更新祥瑞网格
+        function updateAuspiciousGrid() {
+            const shortLines = getRandomShortLines(4);
+            const grid = document.getElementById('poemGrid');
+            
+            grid.style.opacity = '0';
+            
+            setTimeout(() => {
+                let html = '';
+                shortLines.forEach(line => {
+                    html += `<div class="grid-item">${line}</div>`;
+                });
+                grid.innerHTML = html;
+                grid.style.opacity = '1';
+                grid.style.transition = 'opacity 0.2s';
+            }, 150);
+        }
+
+        // 更新单首诗词精选
+        function updateSinglePoem() {
+            const poem = getRandomPoem();
+            const poemText = document.getElementById('singlePoemText');
+            const poemSource = document.getElementById('singlePoemSource');
+            
+            poemText.style.opacity = '0';
+            poemSource.style.opacity = '0';
+            
+            setTimeout(() => {
+                poemText.textContent = poem.line;
+                poemSource.textContent = `—— ${poem.author}`;
+                poemText.style.opacity = '1';
+                poemSource.style.opacity = '1';
+            }, 200);
+        }
+
+        // 刷新单首诗词（点击刷新按钮时调用）
+        function refreshSinglePoem() {
+            updateSinglePoem();
+            
+            // 刷新图标动画
+            const icon = document.querySelector('.refresh-icon-small');
+            icon.style.transform = 'rotate(180deg)';
+            setTimeout(() => {
+                icon.style.transform = 'rotate(0deg)';
+            }, 300);
+        }
+
+        // 更新主诗词
+        function updateMainPoem() {
+            const randomIndex = Math.floor(Math.random() * poemLibrary.length);
+            const poem = poemLibrary[randomIndex];
+            const mainLine = document.getElementById('mainPoemLine');
+            const author = document.getElementById('poemAuthor');
+            
+            mainLine.style.opacity = '0';
+            author.style.opacity = '0';
+            
+            setTimeout(() => {
+                mainLine.textContent = poem.line;
+                author.textContent = `—— ${poem.author}`;
+                mainLine.style.opacity = '1';
+                author.style.opacity = '1';
+            }, 200);
+        }
+
+        // 显示永恒祝福
+        function showEternalBlessing() {
+            const randomIndex = Math.floor(Math.random() * eternalBlessings.length);
+            const blessing = eternalBlessings[randomIndex];
+            const blessElement = document.getElementById('eternalBlessText');
+            const subElement = document.getElementById('eternalSub');
+            
+            // 动画效果
+            blessElement.style.opacity = '0';
+            subElement.style.opacity = '0';
+            
+            setTimeout(() => {
+                blessElement.textContent = blessing.main;
+                subElement.textContent = blessing.sub;
+                blessElement.style.opacity = '1';
+                subElement.style.opacity = '1';
+            }, 200);
+            
+            // 按钮动画
+            const btn = document.querySelector('.eternal-btn');
+            btn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                btn.style.transform = 'scale(1)';
+            }, 100);
+            
+            // 同时刷新一下其他区域，保持新鲜感
+            setTimeout(() => {
+                updateAuspiciousGrid();
+                updateSinglePoem();
+                updateMainPoem();
+            }, 300);
+        }
+
+        // 初始化
+        window.addEventListener('load', () => {
+            // 设置过渡效果
+            const mainLine = document.getElementById('mainPoemLine');
+            const author = document.getElementById('poemAuthor');
+            const poemText = document.getElementById('singlePoemText');
+            const poemSource = document.getElementById('singlePoemSource');
+            
+            mainLine.style.transition = 'opacity 0.2s';
+            author.style.transition = 'opacity 0.2s';
+            poemText.style.transition = 'opacity 0.2s';
+            poemSource.style.transition = 'opacity 0.2s';
+            
+            // 初始随机
+            updateAuspiciousGrid();
+            updateSinglePoem();
+            
+            // 设置默认永恒祝福
+            document.getElementById('eternalBlessText').textContent = eternalBlessings[0].main;
+            document.getElementById('eternalSub').textContent = eternalBlessings[0].sub;
+            
+            // 主诗词每6秒自动轮播
+            setInterval(updateMainPoem, 6000);
+        });
+    </script>
+</body>
+</html>
